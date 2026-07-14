@@ -1,0 +1,18 @@
+#!/bin/sh
+
+if [ -d /var/lib/mysql/mysql ]; then
+    echo "MariaDB already initialized"
+    exit 0
+fi
+
+echo "Initializing MariaDB..."
+
+mariadb-install-db \
+--user=mysql \
+--basedir=/usr/lib/mysql \
+--datadir=/var/lib/mysql
+
+chown -R mysql:mysql /var/lib/mysql
+
+echo "MariaDB initialization complete"
+

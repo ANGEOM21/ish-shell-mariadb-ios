@@ -1,0 +1,43 @@
+pkgname=ish-mariadb
+pkgver=13.1.0
+pkgrel=0
+pkgdesc="MariaDB 13.1 for iSH Alpine i386"
+url="https://mariadb.org"
+arch="x86"
+license="GPL"
+options="!strip"
+
+install="ish-mariadb.post-install"
+
+package() {
+    mkdir -p "$pkgdir/usr/lib/mysql"
+
+    cp -a "$startdir/mysql/bin" "$pkgdir/usr/lib/mysql/"
+    cp -a "$startdir/mysql/lib" "$pkgdir/usr/lib/mysql/"
+    cp -a "$startdir/mysql/share" "$pkgdir/usr/lib/mysql/"
+    cp -a "$startdir/mysql/scripts" "$pkgdir/usr/lib/mysql/"
+
+    mkdir -p "$pkgdir/usr/bin"
+
+    ln -s /usr/lib/mysql/bin/mariadb "$pkgdir/usr/bin/mariadb"
+    ln -s /usr/lib/mysql/bin/mariadbd "$pkgdir/usr/bin/mariadbd"
+    ln -s /usr/lib/mysql/bin/mariadbd-safe "$pkgdir/usr/bin/mariadbd-safe"
+    ln -s /usr/lib/mysql/bin/mysqladmin "$pkgdir/usr/bin/mysqladmin"
+    ln -s /usr/lib/mysql/bin/my_print_defaults "$pkgdir/usr/bin/my_print_defaults"
+
+    ln -s /usr/lib/mysql/scripts/mariadb-install-db "$pkgdir/usr/bin/mariadb-install-db"
+    ln -s /usr/lib/mysql/scripts/mysql_install_db "$pkgdir/usr/bin/mysql_install_db"
+
+    mkdir -p "$pkgdir/var/lib/mysql"
+
+    mkdir -p "$pkgdir/etc"
+    cp "$startdir/my.cnf" "$pkgdir/etc/my.cnf"
+
+    cp "$startdir/mariadb-init" "$pkgdir/usr/bin/mariadb-init"
+    cp "$startdir/mariadb-start" "$pkgdir/usr/bin/mariadb-start"
+    cp "$startdir/mariadb-stop" "$pkgdir/usr/bin/mariadb-stop"
+    cp "$startdir/mariadb-status" "$pkgdir/usr/bin/mariadb-status"
+
+    chmod +x "$pkgdir/usr/bin/mariadb-init"
+    chmod +x "$pkgdir/usr/bin/mariadb-start"
+}

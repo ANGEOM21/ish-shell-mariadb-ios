@@ -1,0 +1,10 @@
+#!/bin/sh
+
+addgroup -S mysql 2>/dev/null || true
+adduser -S -D -H -s /sbin/nologin -G mysql mysql 2>/dev/null || true
+
+mkdir -p /var/lib/mysql
+
+chown mysql:mysql /var/lib/mysql
+
+exit 0

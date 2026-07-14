@@ -1,0 +1,30 @@
+#!/bin/sh
+
+PIDFILE="/var/lib/mysql/*.pid"
+
+if ! pgrep mariadbd >/dev/null; then
+    echo "MariaDB is not running"
+    exit 0
+fi
+
+
+echo "Stopping MariaDB..."
+
+
+mysqladmin shutdown \
+--socket=/tmp/mysql.sock \
+--user=root
+
+
+sleep 2
+
+
+if pgrep mariadbd >/dev/null; then
+    echo "Force stopping MariaDB..."
+
+    killall mariadbd 2>/dev/null
+    killall mariadbd-safe 2>/dev/null
+fi
+
+
+echo "MariaDB stopped"

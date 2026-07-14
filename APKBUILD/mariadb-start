@@ -1,0 +1,6 @@
+#!/bin/sh
+
+/usr/lib/mysql/bin/mariadbd-safe \
+--basedir=/usr/lib/mysql \
+--datadir=/var/lib/mysql \
+--user=mysql &

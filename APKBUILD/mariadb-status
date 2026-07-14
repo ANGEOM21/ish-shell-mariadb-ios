@@ -1,0 +1,18 @@
+#!/bin/sh
+
+if pgrep mariadbd >/dev/null; then
+
+    PID=$(pgrep mariadbd | head -1)
+
+    echo "MariaDB is running"
+    echo "PID: $PID"
+
+    exit 0
+
+else
+
+    echo "MariaDB is stopped"
+
+    exit 1
+
+fi
